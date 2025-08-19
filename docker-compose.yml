@@ -1,0 +1,40 @@
+services:
+  resource-predictor:
+    build: .
+    container_name: on-premise-resource-predictor
+    environment:
+      # Workload configuration environment variables
+      - EXPECTED_KEYS=10000
+      - AVERAGE_KEY_SIZE_KB=16
+      - OPERATIONS_PER_SECOND=500
+      - RETENTION_DAYS=180
+      - OUTPUT_DIR=/app/output
+    volumes:
+      # Mount output directory to persist predictions
+      - ./predictions:/app/output
+    restart: "no"  # Change to "unless-stopped" for production use
+    # Uncomment below if extending to web service
+    # ports:
+    #   - "8080:8080"
+    
+    # Resource limits for the container itself
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+
+  # Optional: Add monitoring service
+  # monitor:
+  #   image: prom/prometheus:latest
+  #   container_name: predictor-monitoring
+  #   ports:
+  #     - "9090:9090"
+  #   volumes:
+  #     - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+  #   command:
+  #     - '--config.file=/etc/prometheus/prometheus.yml'
+  #     - '--storage.tsdb.path=/prometheus'
