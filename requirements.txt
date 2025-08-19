@@ -1,0 +1,9 @@
+# Python requirements for on-premise resource predictor
+# No external dependencies needed for this basic implementation
+# All functionality uses Python standard library
+
+# Optional: Add these if you want to extend functionality
+# flask==2.3.3          # For web API interface
+# requests==2.31.0      # For HTTP client functionality
+# pyyaml==6.0.1         # For YAML configuration files
+# psutil==5.9.5         # For system resource monitoring
